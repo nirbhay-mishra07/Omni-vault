@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base resets ── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  @apply bg-dark-900 text-slate-100 font-sans antialiased;
+  min-height: 100vh;
+}
+
+/* ── Custom scrollbar ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { @apply bg-dark-800; }
+::-webkit-scrollbar-thumb { @apply bg-dark-400 rounded-full; }
+::-webkit-scrollbar-thumb:hover { @apply bg-dark-300; }
+
+/* ── Glass card mixin ── */
+@layer components {
+  .glass-card {
+    @apply rounded-2xl border border-white/[0.06] bg-glass backdrop-blur-sm
+           shadow-glass transition-all duration-300;
+  }
+  .glass-card-hover {
+    @apply glass-card hover:shadow-glass-hover hover:border-white/[0.1];
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2.5 rounded-xl
+           bg-vault-gradient text-white font-medium text-sm
+           shadow-glow-blue hover:opacity-90 transition-all duration-200
+           active:scale-95 cursor-pointer;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-4 py-2.5 rounded-xl
+           text-slate-400 hover:text-slate-100 hover:bg-white/5
+           font-medium text-sm transition-all duration-200 cursor-pointer;
+  }
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl bg-dark-700 border border-white/10
+           text-slate-100 placeholder-slate-500 text-sm
+           focus:outline-none focus:border-vault-500/60 focus:ring-1 focus:ring-vault-500/30
+           transition-all duration-200;
+  }
+  .sidebar-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-400
+           hover:text-slate-100 hover:bg-white/5 text-sm font-medium
+           transition-all duration-200 cursor-pointer;
+  }
+  .sidebar-link-active {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-white
+           bg-vault-gradient shadow-glow-sm text-sm font-medium;
+  }
+}
+
+/* ── Shimmer animation for skeletons ── */
+.shimmer {
+  background: linear-gradient(90deg,
+    rgba(255,255,255,0.03) 0%,
+    rgba(255,255,255,0.08) 50%,
+    rgba(255,255,255,0.03) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s linear infinite;
+}
+
+/* ── Aurora background ── */
+.aurora-bg {
+  background:
+    radial-gradient(ellipse 80% 60% at 20% -10%, rgba(120,119,198,0.25) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 70% at 80% 110%, rgba(14,165,233,0.15) 0%, transparent 60%),
+    #080b14;
+}
+
+/* ── Animated gradient border ── */
+.gradient-border {
+  position: relative;
+}
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #0ea5e9, #8b5cf6, #0ea5e9);
+  background-size: 200%;
+  animation: shimmer 3s linear infinite;
+  z-index: -1;
+}
+
+/* ── Progress bar animation ── */
+@keyframes progress-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+.progress-bar-inner {
+  animation: progress-pulse 1.5s ease-in-out infinite;
+}
