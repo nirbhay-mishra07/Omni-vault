@@ -1,0 +1,46 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: omni-vault-backend
+  datasource:
+    url: ${DB_URL:jdbc:h2:file:./data/omnivault;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE}
+    username: ${DB_USERNAME:sa}
+    password: ${DB_PASSWORD:}
+    driver-class-name: ${DB_DRIVER:org.h2.Driver}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  servlet:
+    multipart:
+      max-file-size: 500MB
+      max-request-size: 500MB
+
+omni:
+  crypto:
+    aes-key-base64: ${OMNI_AES_KEY_BASE64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=}
+  storage:
+    type: ${OMNI_STORAGE_TYPE:local}
+    chunk-size-bytes: ${OMNI_CHUNK_SIZE_BYTES:8388608}
+    local:
+      root-path: ${OMNI_LOCAL_STORAGE_PATH:./vault-data/chunks}
+    s3:
+      bucket: ${OMNI_S3_BUCKET:omni-vault}
+      prefix: ${OMNI_S3_PREFIX:chunks}
+      region: ${OMNI_S3_REGION:ap-south-1}
+
+---
+spring:
+  config:
+    activate:
+      on-profile: postgres
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/omnivault}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver

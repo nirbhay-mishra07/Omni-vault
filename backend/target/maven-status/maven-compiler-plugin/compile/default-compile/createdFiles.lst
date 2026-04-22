@@ -1,0 +1,9 @@
+com\omnivault\config\OmniProperties$Storage.class
+com\omnivault\model\ChunkMetadata.class
+com\omnivault\config\OmniProperties$Local.class
+com\omnivault\OmniVaultApplication.class
+com\omnivault\config\OmniProperties.class
+com\omnivault\config\CorsConfig.class
+com\omnivault\config\OmniProperties$Crypto.class
+com\omnivault\config\OmniProperties$S3.class
+com\omnivault\config\SecurityConfig.class
